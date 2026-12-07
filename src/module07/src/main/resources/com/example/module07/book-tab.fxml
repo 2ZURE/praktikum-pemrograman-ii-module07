@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.module07.controller.BookController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+    </padding>
+
+    <GridPane hgap="15.0" vgap="15.0">
+        <Label text="Judul" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="titleField" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Author" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="authorField" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Harga" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="priceField" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Stok" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="stockField" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <HBox spacing="10.0">
+        <Button text="Add" onAction="#handleAddBook" prefWidth="65.0"/>
+        <Button text="Edit" onAction="#handleEditBook" prefWidth="65.0"/>
+        <Button text="Delete" onAction="#handleDeleteBook" prefWidth="65.0"/>
+    </HBox>
+
+    <TableView fx:id="bookTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="titleColumn" text="Title" prefWidth="150.0"/>
+            <TableColumn fx:id="authorColumn" text="Author" prefWidth="150.0"/>
+            <TableColumn fx:id="priceColumn" text="Harga" prefWidth="150.0"/>
+            <TableColumn fx:id="stockColumn" text="Stok" prefWidth="150.0"/>
+        </columns>
+    </TableView>
+</VBox>

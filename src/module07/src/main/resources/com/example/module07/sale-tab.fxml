@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.module07.controller.SaleController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Book" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="bookComboBox" prefWidth="250" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Customer" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="customerComboBox" prefWidth="250" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Date" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="saleDatePicker" prefWidth="250" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Quantity" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="quantityField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Total Price" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <Label fx:id="totalPriceLabel" text="0.0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Add" onAction="#handleAddSale"/>
+        <Button text="Edit" onAction="#handleEditSale"/>
+        <Button text="Delete" onAction="#handleDeleteSale"/>
+        <Button text="Clear" onAction="#handleClear"/>
+    </HBox>
+
+    <TableView fx:id="saleTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="saleDateColumn" text="Date" prefWidth="100"/>
+            <TableColumn fx:id="bookColumn" text="Book" prefWidth="180"/>
+            <TableColumn fx:id="customerColumn" text="Customer" prefWidth="150"/>
+            <TableColumn fx:id="quantityColumn" text="Qty" prefWidth="60"/>
+            <TableColumn fx:id="totalPriceColumn" text="Total" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>
