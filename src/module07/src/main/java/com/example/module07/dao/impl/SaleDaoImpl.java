@@ -69,7 +69,6 @@ public class SaleDaoImpl implements SaleDao {
                         rs.getDouble("price"),
                         rs.getInt("stock"));
 
-                // SESUAIKAN urutan parameter dengan konstruktor Customer kamu
                 Customer customer = new Customer(
                         rs.getInt("customer_id"),
                         rs.getString("name"),
